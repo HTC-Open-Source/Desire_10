@@ -1,0 +1,34 @@
+/* KEYPAD start */
+/{
+	keycombo {
+		compatible = "keycombo";
+			/* clear_hw_reset */
+			key_down_delay  = <0>;          /* ms */
+			keys_down       = <116 0>;
+			/* cancel clear_hw_reset */
+			keys_up         = <115 0>;
+	};
+
+	keyreset {
+		compatible      = "keyreset";
+		key_down_delay  = <9000>;
+		keys_down       = <116 114 0>;
+	};
+};
+&keypad {
+    key_up = <104>;
+	pinctrl-names = "key_up_pins_default";
+	pinctrl-0 = <&key_up_pins_default>;
+	};
+
+&pio {
+	key_up_pins_default:key_up_col {
+		pins_cmd_dat {
+			pins = <PINMUX_GPIO104__FUNC_KPCOL1>;
+			slew-rate = <0>;
+			bias-pull-dwon = <11>;
+		};
+	};
+};
+/* KEYPAD end */
+

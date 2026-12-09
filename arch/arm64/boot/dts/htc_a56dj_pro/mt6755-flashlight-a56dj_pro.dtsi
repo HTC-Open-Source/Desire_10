@@ -1,0 +1,75 @@
+
+/*modif flashight gpio code*/
+/* FLASHLIGHT GPIO standardization */
+&pio {
+	flashlight_pins_default: default {
+
+	};
+	flashlight_pins_hwen_high: hwen_high {
+
+	    pins_cmd_dat {
+			pins = <PINMUX_GPIO86__FUNC_GPIO86>;
+			slew-rate = <1>;
+			output-high;
+		};
+	};
+
+	flashlight_pins_hwen_low: hwen_low {
+
+	    pins_cmd_dat {
+			pins = <PINMUX_GPIO86__FUNC_GPIO86>;
+			slew-rate = <1>;
+			output-low;
+		};
+	};
+	flashlight_pins_enm_high: enm_high {
+	    pins_cmd_dat {
+			pins = <PINMUX_GPIO85__FUNC_GPIO85>;
+			slew-rate = <1>;
+			output-high;
+		};
+	};
+	flashlight_pins_enm_low: enm_low {
+	    pins_cmd_dat {
+			pins = <PINMUX_GPIO85__FUNC_GPIO85>;
+			slew-rate = <1>;
+			output-low;
+		};
+	};
+	flashlight_pins_enf_high: enf_high {
+	    pins_cmd_dat {
+			pins = <PINMUX_GPIO84__FUNC_GPIO84>;
+			slew-rate = <1>;
+			output-high;
+		};
+	};
+	flashlight_pins_enf_low: enf_low {
+	    pins_cmd_dat {
+			pins = <PINMUX_GPIO84__FUNC_GPIO84>;
+			slew-rate = <1>;
+			output-low;
+		};
+	};
+	flashlight_pins_irq: irq {
+	    pins_cmd_dat {
+			pins = <PINMUX_GPIO83__FUNC_GPIO83>;
+			slew-rate = <0>;
+			bias-pull-down = <00>;
+		};
+	};
+};
+
+&flashlight {
+	flashlight_hwen = <86>;
+	flashlight_enm = <85>;
+	flashlight_enf = <84>;
+	flashlight_irq = <83>;
+	pinctrl-names = "default", "init_all_low", "init_all_high";
+	pinctrl-0 = <&flashlight_pins_default>;
+	pinctrl-1 = <&flashlight_pins_enf_low  &flashlight_pins_enm_low  &flashlight_pins_hwen_low  &flashlight_pins_irq>;
+	pinctrl-2 = <&flashlight_pins_enf_high &flashlight_pins_enm_high &flashlight_pins_hwen_high &flashlight_pins_irq>;
+	status = "okay";
+
+};
+/* FLASHLIGHT GPIO end */
+

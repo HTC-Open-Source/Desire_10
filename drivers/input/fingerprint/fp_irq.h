@@ -1,0 +1,7 @@
+//Define flags to enable HTC function
+
+#define CONFIG_HTC_ID_PIN
+#define CONFIG_HTC_INPUT_DEVICE
+#define CONFIG_HTC_PINCTRL
+#define CONFIG_HTC_SPI
+#define CONFIG_HTC_HAL_WRITE_TIME
